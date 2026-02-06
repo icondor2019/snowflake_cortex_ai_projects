@@ -12,13 +12,20 @@ energia_kcal,
 AI_COMPLETE(
     model => 'deepseek-r1',
     model_parameters => {
-        'temperature': 0.85,
-        'max_tokens': 1500
-    },
+        'temperature': 0.85},
     prompt => 
-    CONCAT('escribe una recomendacion en base al balance de alimentos de la comida presente : <meal>', descripcion, '</meal>', ' Considera que puede ser alta, media, baja en calorias sonsiderando el número de energia_kcal <energia_kcal>',
+    CONCAT('escribe una recomendacion nutricional y concisa de potenciales mejoras en esa comida para que sea mas balanceada, en base a los aliementos y cantidades especificados en meal: <meal>', descripcion, '</meal>', ' Considera que puede ser alta, media, baja en calorias sonsiderando el número de energia_kcal <energia_kcal>',
     energia_kcal, '</energia_kcal>')
     , show_details => False
+    ,response_format => {
+            'type': 'json',
+            'schema': {
+                'type': 'object',
+                'properties': {
+                    'answer': {'type': 'string'}
+                }
+            }
+        }
 )
 from prod_modeled.stg_supabase_meals
 where created_at >= '2025-12-07'
